@@ -1,0 +1,37 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({viewport:{width:1440,height:900}}),errors=[]
+p.setDefaultTimeout(30000)
+p.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)})
+p.on('console',m=>{if(m.type()==='error'){console.log(m.text().slice(-300));errors.push(m.text().slice(-120))}})
+p.on('dialog',d=>d.accept())
+const c=s=>p.locator(s).first().click(),b=s=>c('[data-ten="'+s+'"]:visible'),tab=s=>c('#ten [data-ten="'+s+'"]'),cmd=s=>c('[data-cmd="'+s+'"]'),o=(key,v)=>p.selectOption('#ten [data-opt="'+key+'"]',String(v)),shot=async k=>{await p.waitForTimeout(500);await p.screenshot({path:'../QA/'+k+'.jpg',quality:90})},download=async(k,n)=>{const [d]=await Promise.all([p.waitForEvent('download',{timeout:85000}),b(k)]);await d.saveAs('../QA/'+n)},wait=ms=>p.waitForTimeout(ms)
+await p.goto('http://127.0.0.1:4200/');await p.locator('#map canvas').waitFor()
+
+await b('Library')
+await p.evaluate(()=>{navigator.clipboard.writeText=async s=>{window.copy10=s}})
+await tab('Preferences')
+for(let i=1;i<=5;i++){await o('vision',i);assert(await p.evaluate(()=>!!closeupAPI.ui.palette))}
+await o('motion',1)
+await p.fill('#about0','Workshop');await b('purpose');await shot('Accessibility')
+await tab('Library');await b('share')
+await p.waitForFunction(()=>!!window.copy10);let link=await p.evaluate(()=>window.copy10);assert(link.includes('#exercise='))
+await p.goto('about:blank');await p.goto(link);await b('accept');await b('load:0')
+assert(await p.evaluate(()=>document.documentElement.classList.contains('reduced')&&closeupAPI.ui.about10.includes('Workshop')))
+await b('Library');await tab('Builder');await b('start');await p.evaluate(()=>{closeupAPI.pause();closeupAPI.move(52)})
+await c('#copilot');await c('[data-act="ask:0"]')
+await c('#decision article summary');await shot('Evidence');await c('#decision article [data-ten^="trace:"]')
+assert(await p.evaluate(()=>closeupAPI.ui.xray===1))
+await shot('Trace');await c('#decision [data-act=close]')
+await b('Library');await tab('Heatmaps')
+for(let i=1;i<=12;i++)await o('layer',i)
+await o('layer',0);await tab('Preferences');await o('language',2);await tab('Reports');await o('report',2);await download('pdf','Gujarati.pdf')
+await tab('Preferences');await o('language',1);await tab('Reports');await o('report',1);await download('pdf','Hindi.pdf')
+await tab('Preferences');await o('language',0);await tab('Replay');await b('record');await wait(1200);await b('skip');await wait(500)
+await b('intro');await b('expand');await wait(600);assert(await p.evaluate(()=>!!document.fullscreenElement));await b('expand');await wait(500);await b('skip');await b('exit')
+console.log('Accessibility, shared link, offline evidence to X-ray, maps, multilingual PDF, cancel, fullscreen PASS')
+assert.deepEqual(errors,[]);console.log('PASS')
+}finally{await browser.close()}
+})()

@@ -1,0 +1,40 @@
+nav{overflow-x:auto;scrollbar-width:thin;min-width:0}nav button{padding-inline:10px}#tools{max-height:66%;overflow-y:auto;scrollbar-width:thin}#demo{max-width:180px;gap:5px}#demo button{padding:8px 11px;font-size:12px}
+#copilot,#previewBar,#tourBar{position:absolute;z-index:3;background:#0b1726ed;border:1px solid #385b75;box-shadow:0 5px 22px #03112470}
+#copilot{bottom:77px;right:16px;border-radius:24px;padding:10px 16px;color:#90edff;font-weight:600;font-size:13px}#copilot:hover{background:#19384b}
+.deciding :is(aside,#demo,.open,#environment,#location,#legend),.cinema #copilot,.touring :is(#copilot,#camera,#tools,nav,#actions,.pin),.deciding:has(#question) #copilot{display:none}
+#decision{width:min(395px,49vw);background:#101925;border-left:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:#445367 transparent;font-size:13px;line-height:1.55;color:#c1cfe0}
+.wideDecision #decision{width:min(512px,52vw)}
+#decision .head{position:sticky;top:0;background:#101925;z-index:3;justify-content:space-between;padding:13px 18px;color:white;font-size:16px;font-weight:600;border-bottom:1px solid var(--line)}
+#decision .inside{padding:16px 18px 40px}#decision small{font-size:11px;color:#94a9be;letter-spacing:.04em}#decision h3,#decision h2,#decision figcaption{color:#eef8ff;font-weight:600;font-size:14px;margin:18px 0 10px}
+#decision button,#tourBar button{display:inline-flex;min-height:30px;font-size:12px;line-height:1.35;border:1px solid #33455a;padding:7px 10px;border-radius:7px;margin:2px 0}
+#decision button:is(:hover,.lit,.selected),#tourBar button:hover{color:#79eaff;background:#193546;border-color:#3e8598}#decision .primary{background:#62ddfb;color:#062037;border:0;font-weight:600;margin:8px 0;padding:10px 14px}#decision button.ref{min-height:0;padding:0;color:#75dcff;border:0;text-align:left;font-size:inherit}
+#decision :is(details,figure,.offer,article){border-top:1px solid #293747;padding:12px 0;margin:10px 0}#decision summary{color:#93daff;cursor:pointer}
+#decision :is(select,input){width:100%;accent-color:#57defa;font-size:13px;padding:8px}#decision input[type=range]{padding:0;margin:10px 0}#decision input[type=number]{width:94px;max-width:100%;margin:4px}
+#decision :is(output,.best){color:var(--green)}#decision :is(.measure,.balance){display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #233141;padding:8px 0;font-variant-numeric:tabular-nums}
+#decision b{color:#f3f9ff}#decision .balance b{font-size:18px;color:#68e9cc}#decision .measure b{text-align:right}
+.pills,.legendIQ,#question,#tourBar>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.legendIQ{font-size:11px;gap:5px 12px}#question{flex-wrap:nowrap}#question input{min-width:0;margin:0}#decision .warn,#decision .change{color:#ffbb77}
+#decision .matrix{overflow:auto;scrollbar-width:thin}#decision table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}#decision :is(th,td){padding:8px 6px;border-bottom:1px solid #2b3b4e;text-align:right}#decision :is(th,td):first-child{position:sticky;left:0;text-align:left;background:#101925;min-width:100px}#decision .selected td{background:#163a44;color:#86f4ea}
+.gantt{height:7px;background:#28394c;position:relative;border-radius:6px;overflow:hidden;margin:5px 0}.gantt div{position:absolute;inset-block:0;background:#42debf}
+#previewBar{top:0;left:0;width:100%;display:flex;font-size:12px;text-align:center;pointer-events:none}#previewBar div{padding:9px;width:50%}#previewBar div+div{border-left:1px solid #526882;color:#75eaf8}
+#tourBar{bottom:14px;left:50%;transform:translateX(-50%);border-radius:12px;text-align:center;font-size:13px;width:min(470px,96%);padding:12px}#tourBar>div{justify-content:center;margin-top:6px}.touring{grid-template-rows:48px 1fr 0}.touring footer{display:none}.touring #decision .head button{display:none}.touring #decision .inside{pointer-events:none}
+@media(max-width:1160px){nav svg{display:none}nav button{padding-inline:6px;font-size:12px}#actions span,.sim{display:none}}
+@media(max-width:799px){.deciding main{flex-direction:column}.deciding #decision,.wideDecision #decision{width:100%;height:54%;border-top:1px solid var(--line)}#decision .head{padding:6px 14px;font-size:14px}.deciding #camera,.deciding #tools,.deciding #copilot{display:none}#tourBar{font-size:11px;padding:5px;bottom:4px}#tourBar button{padding:5px;font-size:11px}#copilot{z-index:2;bottom:65px}nav button{font-size:11px}#previewBar{font-size:10px}#decision .inside{padding:8px 15px 26px}}
+#copilot{right:80px;bottom:20px}
+#demo .intelDemo{background:#0d2639f5;color:#99f6e8;border:1px solid #53978f;font-weight:600;order:-1}
+#demo .intelDemo:hover{background:#235560}
+#actions .border{white-space:nowrap}
+#decision{font-size:14px}
+#decision progress{width:100%;accent-color:var(--green)}
+#decision figure svg{display:block;width:100%}
+@media(prefers-reduced-motion:no-preference){#decision polyline{animation:plot .38s ease-out}@keyframes plot{from{opacity:0}to{opacity:1}}}
+@media(max-width:1470px){nav svg{display:none}nav button{padding-inline:8px}}
+@media(max-width:1230px){.sim{display:none}nav button{font-size:12px;padding-inline:6px}}
+@media(max-width:970px){nav button{font-size:11px;padding-inline:4px}#actions{gap:0}header{gap:7px}#actions button{padding:6px}}
+@media(max-width:799px){header{gap:0}.open{top:138px}#copilot{right:64px;bottom:12px}#demo{max-width:165px}nav{scrollbar-width:none}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:repeat(3,1fr);height:48px}nav button{font-size:12px;padding:2px}#demo button{padding:7px}#demo{right:8px}.open{top:130px}}
+
+#fpsDisplay{position:absolute;bottom:78px;left:80px;background:#091323e8;padding:7px 12px;border-radius:8px;color:#68eace;font:12px monospace;pointer-events:none}
+#graphics{border-block:1px solid #324052;padding:14px 0;color:#aac7dd}#graphics p{color:var(--cyan);font-size:13px}#graphics label{font-size:13px}#graphics select{padding:8px}
+
+button,.pin,input,select{touch-action:manipulation}button.pressed,button:active{transition:none!important;filter:brightness(1.35);box-shadow:inset 0 0 0 2px #75efff}
+#fpsDisplay{max-width:calc(100% - 150px);white-space:pre-line;line-height:1.6;z-index:3}

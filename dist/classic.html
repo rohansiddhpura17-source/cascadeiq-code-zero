@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CascadeIQ · City infrastructure simulator</title>
+<meta name="description" content="Explore the simulated city of Nayapur, trace infrastructure outages over time and compare recovery decisions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="brand"><svg width="36" height="34" viewBox="0 0 36 34" fill="#ed4036" aria-hidden="true"><path d="M0 25 13 2h7L7 25zm9 4L22 6l3.5 6L16 29zm10 0 8-14 8 14h-7l-1-2-1.1 2z"/></svg>CascadeIQ</div>
+<nav id="tabs"></nav>
+<div class="actions"><span class="sim"><i data-icon="flask"></i>Simulation only</span><button class="ic" aria-label="Simulator guide" title="Simulator guide" onclick="guide()"><i data-icon="help"></i></button><button class="secondary" id="export" onclick="report()"><i data-icon="download"></i><span>Export</span></button></div>
+</header>
+<main>
+<div class="workspace">
+<section id="map" aria-label="Nayapur infrastructure simulation">
+<div id="world"><canvas id="city"></canvas><canvas id="links"></canvas><div id="labels"></div><div id="nodes"></div></div>
+<div id="views" class="float"></div>
+<button id="layers" class="float" aria-label="Map layers" onclick="layerMenu()"><i data-icon="layers"></i><span>Layers</span></button>
+<div id="layerMenu" class="float" hidden></div>
+<div class="maptools"><button class="float ic" aria-label="Fit city to screen" title="Fit city to screen" onclick="fit()"><i data-icon="focus"></i></button>
+<div class="float"><button class="ic" aria-label="Zoom in" onclick="zoomBy(1.25)"><i data-icon="plus"></i></button><button class="ic" aria-label="Zoom out" onclick="zoomBy(.8)"><i data-icon="minus"></i></button></div></div>
+<div class="legend float"><span><b class="green"></b>Operational</span><span><b class="yellow"></b>At risk</span><span><b class="red"></b>Offline</span></div>
+</section>
+<section class="timeline"><div class="controls">
+<button id="play" aria-label="Play simulation" onclick="togglePlay()"></button>
+<button class="ic" title="Reset time" aria-label="Reset time" onclick="seek(0)" id="reset"><i data-icon="reset"></i></button>
+<div class="clock"><span>Elapsed time</span><strong id="elapsed"></strong></div>
+<div class="track"><input aria-label="Elapsed minutes" type="range" min="0" max="180" step="1" id="scrub" oninput="seek(+this.value)"><div class="scale"></div></div>
+<button id="speed" title="Change playback speed" onclick="cycleSpeed()">1×</button>
+</div></section>
+</div>
+<aside id="sidebar"></aside>
+</main>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script src="city.js"></script><script src="app.js"></script>
+</body></html>

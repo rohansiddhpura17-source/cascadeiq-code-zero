@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.5",
+    "lucide": "0.468.0",
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --outfile=dist/workspace.js && esbuild worker.js --bundle --minify --outfile=dist/worker.js",
+    "test": "node test.js && node decision.test.js && node physical.test.js && node replay-model.test.js && node service.test.js"
+  }
+}

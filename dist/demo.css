@@ -1,0 +1,25 @@
+.cinema .hubBtn{display:none}
+#demo .hubBtn{order:-2} .fx button,.fx select{font-size:12px;padding:7px 9px;margin:2px;display:inline-flex}.svc{display:grid;grid-template-columns:1fr 1fr}.svc button{justify-content:flex-start;white-space:normal;text-align:left;border-left:3px solid #73c4ac}.svc .water{border-color:#39abff}.svc .power{border-color:#ffc933}.svc .radio,.svc .internet{border-color:#b983ff}.svc .road{border-color:cyan}.svc .waste{border-color:#bc9a57}
+#demoHub{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-radius:0;background:#08131f;color:#e2efff;overflow:auto}
+#demoHub [hidden]{display:none}
+#demoHub button,#demoHub select,#demoHub input{padding:10px 13px;display:inline-flex;margin:3px;border-radius:8px;font-size:13px;max-width:100%}
+#demoHub input{background:#0d2233;color:white;border:1px solid #345369;width:96%}
+#demoHub small,.hubTop span{display:block;color:#65e1cf;letter-spacing:1.2px;font-size:11px;line-height:1.6}.hubTop span{display:inline;font-size:inherit}
+.hubTop{display:flex;justify-content:space-between;align-items:center;padding:0 22px;height:56px;letter-spacing:2px;font-size:13px;border-bottom:1px solid #26384c}
+.catalog{display:grid;grid-template-columns:min(38vw,425px) 1fr;height:calc(100% - 56px)}
+.library,.sheet,.lesson{padding:18px 24px;overflow:auto}
+.library{background:#0c1927;display:flex;flex-direction:column;display:block}
+#demoHub h2{margin:6px 0 12px;font-size:21px;line-height:1.24}
+.feature{padding:16px;margin:16px 0;background:linear-gradient(125deg,#155062,#102937);border:1px solid #337588;border-radius:12px}
+#demoHub .choices button{display:block;text-align:left;width:97%;background:transparent;border-bottom:1px solid #1e3244;font-size:14px}
+#demoHub .choices button:is(:hover,.active){background:#154057}
+#demoHub .choices small{margin-top:5px;color:#9cb2c7}
+.studio,.screen{display:flex;flex-direction:column;min-height:0}
+#demoHub .world{flex:1;position:relative;overflow:hidden;min-height:160px;background:#102132}
+#demoHub .world canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#demoHub p,#causeBox p,.lesson{color:#b9cde2;font-size:14px;line-height:1.5;margin:6px 0 12px}
+.sheet{max-height:51%}.lesson{max-height:34%;margin:0;padding:13px 3%;font-variant-numeric:tabular-nums}.lesson h2{color:white}.lesson div{font-size:13px;color:#98dedc}
+.screen{height:calc(100% - 56px)}.trackDemo{height:3px;background:#213348}.trackDemo div{height:100%;background:#4bdabc}.controlDemo{padding:5px 3% 12px;border-top:1px solid #20374c}
+@media(max-width:760px){.catalog{display:block;height:auto}.library{height:39vh}.studio{height:65vh}.sheet,.library,.lesson{padding:12px}.sheet{max-height:62%}#demoHub button,#demoHub select{padding:8px;font-size:12px}#demoHub h2{font-size:17px}}
+
+#demoHub{margin:0;inset:0}#demoHub .sheet select,#demoHub .library select{width:auto;max-width:100%}.fxCause{padding:10px;background:#0e2a38;margin:8px 0;color:#85e6dc}.fxCause summary{cursor:pointer}#demoHub .sheet p{font-size:13px}
